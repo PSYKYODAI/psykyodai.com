@@ -3,6 +3,6 @@
   "buildCommand": "bun run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/people.js": { "runtime": "nodejs22.x" }
+    "api/people.js": { "includeFiles": "apex/work/people.json" }
   }
 }
