@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSYKYODAI</title>
+<meta name="description" content="The PSYKYODAI mark, at full size.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="stage-body">
+
+<!-- No instruction here, the same as the masthead: the mark carries no caption
+     anywhere it runs, and what it does is found by leaning on it. -->
+<main class="stage" data-stage>
+  <h1 class="stage-mark">PSY<span class="kyo">KYODAI</span></h1>
+</main>
+
+<!-- Shown only when the fragment carries a draft letter. A link that arrives
+     from anywhere but the pen has its code read before it is run, which is the
+     same bargain the pen makes — there is just no editor here to make it in. -->
+<div class="draft-bar" data-draft hidden>
+  <span class="draft-what" data-draft-what></span>
+  <button class="ghost-btn" data-draft-run type="button" hidden>run it</button>
+  <button class="ghost-btn" data-draft-source type="button">source</button>
+  <a class="ghost-btn" data-draft-pen href="/playground/">back to the pen</a>
+</div>
+<pre class="draft-source" data-draft-code hidden></pre>
+
+<nav class="stage-foot">
+  <a href="/">psykyodai.com</a>
+</nav>
+
+<script src="/piece/piece.js" type="module"></script>
+
+</body>
+</html>

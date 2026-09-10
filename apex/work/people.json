@@ -1,0 +1,7 @@
+{
+  "_": "Who is working on each area, keyed by the area's directory name. Edited by hand; nothing rebuilds when it changes. seat is the letter of KYODAI that person holds — leave it out for a collaborator who is not a member. url is optional and must be an https link or a path on this site.",
+
+  "supply-chain": [
+    { "seat": "K", "name": "Chima", "role": "programmer", "url": "/kyodai/chima/" }
+  ]
+}

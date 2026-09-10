@@ -1,0 +1,49 @@
+<!--
+  PSYKYODAI icon language — one mark per research area.
+
+  Two registers, same geometry:
+    · glyph  — 20x20, used inline to tag every project, notebook and essay
+    · plate  — same paths over a construction grid, used large on area cards
+
+  Drawn in currentColor so a mark inherits PSY white or KYODAI cyan from
+  whichever half of the system it sits in. Never given its own colour.
+
+  Sprite kept for reuse; pages inline these symbols so currentColor resolves
+  (external <use> does not inherit colour cross-document).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+  <!-- CONSEQUENCE — what a change actually does.
+       Two rules bracket a set of rows. One row is shorter than its counterpart
+       and is marked: the shape of a diff, read as an outcome not a delta. -->
+  <symbol id="i-consequence" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+          stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 4.5v11"/>
+    <path d="M17 4.5v11"/>
+    <path d="M6 8h8"/>
+    <path d="M6 12h4.5"/>
+    <circle cx="12.6" cy="12" r="1.15" fill="currentColor" stroke="none"/>
+  </symbol>
+
+  <!-- DRIFT — what stops being true over time.
+       A flat baseline is the committed number; the curve is the real one
+       departing from it. The vertical is the gap nobody is measuring. -->
+  <symbol id="i-drift" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+          stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 12.5h16"/>
+    <path d="M2 12.5c5 0 7.5-2 8.5-3.5S13.5 5 18 4"/>
+    <path d="M18 4v8.5" stroke-dasharray="1.6 1.9"/>
+  </symbol>
+
+  <!-- ENVELOPE — what happens past the stated limit.
+       The dashed box is the documented envelope, drawn dashed because it is
+       asserted rather than measured. The trace leaves through it, marked at
+       the crossing: the point where the description stopped being true. -->
+  <symbol id="i-envelope" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+          stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 5h13v10h-13z" stroke-dasharray="1.7 1.9"/>
+    <path d="M2 15c4 0 6.5-2.5 8.5-5.5S15 3 18.5 2.5"/>
+    <circle cx="14.35" cy="5" r="1.15" fill="currentColor" stroke="none"/>
+  </symbol>
+
+</svg>

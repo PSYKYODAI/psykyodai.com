@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply chain — PSYKYODAI</title>
+<meta name="description" content="Every reading of where goods are is written by the company being paid to move them. What that costs, shown three ways, and the layer we are building to keep a second reading.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- Icon language — one mark per instrument. Inlined so currentColor resolves;
+     source of truth is /icons.svg. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-consequence" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+          stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 4.5v11"/><path d="M17 4.5v11"/><path d="M6 8h8"/><path d="M6 12h4.5"/>
+    <circle cx="12.6" cy="12" r="1.15" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-drift" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+          stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 12.5h16"/>
+    <path d="M2 12.5c5 0 7.5-2 8.5-3.5S13.5 5 18 4"/>
+    <path d="M18 4v8.5" stroke-dasharray="1.6 1.9"/>
+  </symbol>
+  <symbol id="i-envelope" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+          stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 5h13v10h-13z" stroke-dasharray="1.7 1.9"/>
+    <path d="M2 15c4 0 6.5-2.5 8.5-5.5S15 3 18.5 2.5"/>
+    <circle cx="14.35" cy="5" r="1.15" fill="currentColor" stroke="none"/>
+  </symbol>
+</svg>
+
+<div class="plate">
+
+  <header class="doc-head">
+    <a class="backlink" href="/">PSY<span class="kyo">KYODAI</span></a>
+    <h1 class="doc-title">Supply chain</h1>
+    <p class="doc-lede">The mover keeps the record.</p>
+  </header>
+
+  <section class="prose">
+
+    <h2>The problem</h2>
+    <p>
+      Everything that moves physically is tracked by the company being paid to
+      move it. A scan is a claim. A delivery is a claim. The rate printed on the
+      label is a claim about a price that will not settle for weeks, after the
+      parcel has been reweighed by the party doing the billing. Nowhere in the
+      chain is there a second reading, so the description is the state, and
+      every system downstream acts on it as though it had been measured.
+    </p>
+    <p>
+      That is not fraud and it does not need to be. One record, one author, and
+      the author is an interested party. The errors do not have to be deliberate
+      to all lean the same way.
+    </p>
+
+    <h2>What integration already solved</h2>
+    <p>
+      EasyPost, Shippo and ShipEngine turned a hundred carrier APIs into one.
+      That is real work and it is close to finished: the plurality of interfaces
+      is a solved problem, and nobody should solve it again.
+    </p>
+    <p>
+      The plurality of accounts it left exactly where it found it. What comes
+      back is still the carrier's version of events, in a better shape, held in
+      a system that is not yours to open. Nothing in that arrangement can tell
+      you the quote was wrong, because the quote is the only thing it ever saw.
+    </p>
+
+    <h2>Three readings</h2>
+    <p>
+      A description separates from the system it describes in three places: at
+      the edge of the range, over time, and downstream of a change that looked
+      local. Below is each one simulated on this system, with illustrative
+      numbers. Operate them.
+    </p>
+
+  </section>
+
+  <div class="area-grid">
+
+    <article class="area" data-instrument="envelope" tabindex="0"
+             aria-label="Envelope: hold to tender volume past the committed capacity">
+      <div class="area-top">
+        <svg class="mark" aria-hidden="true"><use href="#i-envelope"/></svg>
+        <h3>Envelope</h3>
+        <button class="ghost-btn" data-reset type="button">reset</button>
+      </div>
+      <canvas class="scope" height="150"></canvas>
+      <output class="out" data-out data-state="ok">TENDERED 000 · within committed capacity</output>
+      <p class="area-note">
+        The edge. A carrier's committed daily capacity is a number in a contract.
+        Tender past it and nothing rejects. It keeps accepting, then stops
+        moving, and the parcels sit scanned-in at a hub with no exception raised.
+        You find the real ceiling by hitting it.
+      </p>
+    </article>
+
+    <article class="area" data-instrument="drift"
+             aria-label="Drift: scrub to compare quoted and invoiced rate">
+      <div class="area-top">
+        <svg class="mark" aria-hidden="true"><use href="#i-drift"/></svg>
+        <h3>Drift</h3>
+      </div>
+      <canvas class="scope" height="150"></canvas>
+      <output class="out" data-out data-state="ok">WEEK 77 · quoted $12.50</output>
+      <p class="area-note">
+        Time. The quote at label-buy is correct on the day. The invoice arrives
+        weeks later carrying reweighs, re-dimensions and surcharges, and almost
+        nobody reconciles it line by line, so the gap is real, compounding, and
+        unobserved.
+      </p>
+    </article>
+
+    <article class="area" data-instrument="consequence"
+             aria-label="Consequence: drop one field from a scan event and watch it propagate">
+      <div class="area-top">
+        <svg class="mark" aria-hidden="true"><use href="#i-consequence"/></svg>
+        <h3>Consequence</h3>
+      </div>
+      <div class="chain">
+        <span class="node" data-node="safe">scan</span>
+        <span class="node" data-node="hit">webhook</span>
+        <span class="node" data-node="hit">warehouse</span>
+        <span class="node" data-node="hit">order status</span>
+        <span class="node" data-node="hit">ledger</span>
+      </div>
+      <button class="ghost-btn wide" data-toggle type="button">Drop weight from scan event</button>
+      <output class="out" data-out data-state="ok">all fields present</output>
+      <p class="area-note">
+        Downstream. The parcel is unchanged and the carrier is not wrong about
+        anything. One field goes missing from one event, and the webhook, the
+        warehouse, the order status and the ledger have all already acted on it
+        before anyone reads the exception.
+      </p>
+    </article>
+
+  </div>
+
+  <section class="prose">
+
+    <h2>What we do not know</h2>
+    <p>
+      Whether a second reading is cheap enough to keep. The carrier's scan costs
+      nothing and ours does not. If the readings cost more than the drift they
+      expose, the argument fails, and we would rather find that out early than
+      argue it.
+    </p>
+    <p>
+      We also do not know how much of the gap is recoverable once it is visible.
+      Seeing that an invoice is wrong and getting it corrected are different
+      problems, and only the first one is ours.
+    </p>
+
+  </section>
+
+  <!-- Named in the page so the area is never anonymous with the network off.
+       /work/people.js replaces this list at runtime when it gets a better one,
+       which is what lets a collaborator be added without a deploy. -->
+  <section class="people" data-people="supply-chain">
+    <h2 class="areas-head">Working on it</h2>
+    <ul class="person-list">
+      <li class="person">
+        <span class="person-ch">K</span>
+        <span class="person-body">
+          <span class="person-name"><a href="/kyodai/chima/">Chima</a></span>
+          <span class="person-role">programmer</span>
+        </span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- The product sits at the bottom, after the reason for it. It is what came
+       out of the area, not the thing the area was staged to announce. -->
+  <section class="product">
+    <h2 class="areas-head">What came out of it</h2>
+    <h3 class="product-name">Cargo Stack</h3>
+    <p class="product-lede">
+      An open shipping layer, in Rust. It does everything an aggregator does:
+      rates, labels, tracking, one interface over many carriers. Then it keeps
+      your readings next to the carrier's, quoted against invoiced, promised
+      against scanned, scanned against what you observed. One record, held by
+      you, with both authors in it.
+    </p>
+    <p class="product-lede">
+      Open source is the mechanism here rather than the politics. A record you
+      cannot inspect is another claim, and we would only have added one.
+    </p>
+
+    <div class="rows">
+      <div class="row">
+        <div class="key">Status</div>
+        <div class="val">Opened August 2025 · not published
+          <span class="sub">It goes up when it produces a reading we would act
+            on ourselves.</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="key">Constraint</div>
+        <div class="val">No carrier has to agree to anything
+          <span class="sub">A layer that needs permission from the party it is
+            measuring is not measuring anything.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="/instruments.js" type="module"></script>
+<script src="/work/people.js" type="module"></script>
+
+<footer class="colophon">
+
+  <div class="colophon-grid">
+
+    <section class="colophon-col">
+      <h2 class="areas-head">Connect with us</h2>
+      <ul class="links">
+        <li>Follow on <a href="https://x.com/psykyodai">X</a></li>
+        <li>Code at <a href="https://github.com/PSYKYODAI">GitHub</a></li>
+      </ul>
+    </section>
+
+  </div>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "psykyodai.com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run dev.ts",
+    "build": "bun run build.ts"
+  },
+  "dependencies": {
+    "@vercel/edge-config": "^1.5.1"
+  }
+}

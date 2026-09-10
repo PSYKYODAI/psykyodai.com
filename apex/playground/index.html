@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground — PSYKYODAI</title>
+<meta name="description" content="The pen a PSYKYODAI member draws with, running live in the letterform.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="plate wide">
+
+  <header class="doc-head">
+    <a class="backlink" href="/">PSY<span class="kyo">KYODAI</span></a>
+    <h1 class="doc-title">Playground</h1>
+    <p class="doc-lede">
+      The pen a member draws with, running in the real letterform as you type.
+      Drawing here claims nothing. Nothing is saved anywhere, so the link carries
+      the letter: see it in the whole word, or propose it, and we get exactly
+      what you saw.
+    </p>
+    <p class="doc-lede pg-arrival" data-arrival hidden></p>
+  </header>
+
+  <div class="pg-stage" data-stage></div>
+
+  <div class="pg-bar">
+    <div class="pg-seats" data-seats role="group" aria-label="Which letter to replace"></div>
+    <button class="ghost-btn" data-share type="button">copy link</button>
+    <button class="ghost-btn" data-whole type="button">see it whole</button>
+    <button class="ghost-btn" data-propose type="button">propose it</button>
+  </div>
+
+  <label class="pg-editor">
+    <span class="visually-hidden">Your letter's code</span>
+    <textarea data-code spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+  </label>
+
+  <output class="out" data-status data-state="ok">ready</output>
+
+  <section class="prose">
+    <h2>The pen</h2>
+<pre class="code"><span class="c">// clip space -1..1, origin at the centre of your letter, y down</span>
+d.move(x, y)              <span class="c">move without drawing</span>
+d.line(x, y)              <span class="c">draw from the pen to (x, y)</span>
+d.circle(x, y, r)
+d.arc(x, y, r, from, to)  <span class="c">angles in turns, 0..1</span>
+d.dot(x, y, size)         <span class="c">size 0.5..4</span>
+d.alpha(a)                <span class="c">0..1, applies until you change it</span>
+d.glyph(fn)               <span class="c">the letterform, if you want it</span>
+
+<span class="c">// what you are given</span>
+f.x, f.y   <span class="c">the pointer, in your clip space</span>
+f.load     <span class="c">0..1 — 1 anywhere over your box</span>
+f.down     <span class="c">whether the pointer is held</span>
+t          <span class="c">seconds</span>
+s          <span class="c">yours, kept between frames</span>
+
+<span class="c">// in scope: sinn, cosn (turns), clamp, norm, mix, reach</span></pre>
+    <p>
+      Colour, stroke weight and the box are not yours — the runtime sets them, and
+      clips your drawing so no letter can draw over its neighbours. Past that we
+      will only delicately hint that your letter had best look like a letter.
+    </p>
+    <p>
+      <code>s</code> is yours and is kept between frames, so a letter can carry
+      momentum, a trail or a ball in the air. It is emptied whenever the letter
+      changes, so every edit starts from nothing.
+    </p>
+  </section>
+
+</div>
+
+<script src="/playground/playground.js" type="module"></script>
+
+<footer class="colophon">
+
+  <div class="colophon-grid">
+
+    <section class="colophon-col">
+      <h2 class="areas-head">Connect with us</h2>
+      <ul class="links">
+        <li>Follow on <a href="https://x.com/psykyodai">X</a></li>
+        <li>Code at <a href="https://github.com/PSYKYODAI">GitHub</a></li>
+      </ul>
+    </section>
+
+  </div>
+
+</footer>
+
+</body>
+</html>

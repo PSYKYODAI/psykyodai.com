@@ -1,0 +1,41 @@
+# Build output. `build.ts` deletes dist/ and re-copies apex/ into it, so a
+# committed dist/ is a second copy of the site that goes stale the moment apex/
+# is touched — it already had, by two days. The source of truth is apex/.
+#
+# Reverse this if the deploy is "push dist/ and serve it" rather than "run the
+# build". Nothing in .github/ builds anything today, so this assumes the host
+# runs `bun run build`.
+/dist/
+
+# Dependencies. bun.lock is NOT ignored — it is committed, so an install is
+# reproducible.
+node_modules/
+
+# Secrets. EDGE_CONFIG lives in Vercel; `vercel env pull` writes it here.
+.env
+.env.*
+!.env.example
+
+# Host and tooling state, keyed to this machine and this checkout.
+.vercel/
+.netlify/
+.wrangler/
+.claude/settings.local.json
+
+# macOS.
+.DS_Store
+.AppleDouble
+._*
+
+# Editors.
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Scratch.
+*.log
+*.pid
+*.tsbuildinfo
+.cache/
+tmp/
